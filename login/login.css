@@ -1,0 +1,207 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Background khusus tiap halaman menggunakan class */
+.bg-login  { background: url(../asset/BGSignUP.png) center/cover no-repeat; }
+.bg-signin { background: url(../asset/BGSignIN.png) center/cover no-repeat; }
+.bg-signup { background: url(../asset/BGSignUP.png) center/cover no-repeat; }
+
+/* Container dan card */
+.auth-container {
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-card {
+    background: #0D1c27;
+    border-radius: 30px;
+    padding: 30px;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    /* Border asli dihapus karena sudah digantikan oleh ::before */
+}
+
+/* FIX UTAMA: gradient border perlu mask-composite agar hanya 2px tepinya yang terlihat */
+.auth-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;                          /* shorthand untuk top/right/bottom/left: 0 */
+    border-radius: 30px;
+    padding: 1.5px;
+    background: linear-gradient(to bottom, #ffffff 0%, rgba(13, 28, 39, 0) 100%);
+    /* Mask: layer pertama = content-box (dalam), layer kedua = border-box (luar) */
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    /* FIX: tanpa baris ini seluruh card tertutup overlay putih */
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+/* Brand & judul */
+.brand {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #D4FF33;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.title {
+    text-align: center;
+    color: #fff;
+    font-size: 24px;
+    margin-bottom: 30px;
+}
+
+/* Form elements */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group > label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 6px;
+}
+
+.input-group input[type="text"],
+.input-group input[type="email"],
+.input-group input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    background: #475868;
+    border: 1px solid #d9d9d9;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.2s;
+}
+
+/* FIX: placeholder tidak terlihat karena warna background gelap */
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #D4FF33;
+}
+
+.btn-submit {
+    width: 100%;
+    background: #d9d9d9;
+    border: none;
+    border-radius: 30px;
+    padding: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-submit:hover {
+    background: #ffffff;
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 20px;
+    color: #aaa;
+    font-size: 12px;
+}
+
+.auth-link a {
+    color: #D4FF33;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Social buttons (hanya di login.html) */
+.social-btn {
+    background: #1F222A;
+    border: 1px solid #2A2F3A;
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 14px;     /* FIX: font-size tidak didefinisikan sebelumnya */
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.social-btn:hover {
+    background: #2A2F3A;
+    border-color: #D4FF33;
+}
+
+.social-btn img {
+    width: 24px;
+    height: 24px;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #aaa;
+    font-size: 13px;
+    margin: 25px 0;
+}
+
+.divider hr {
+    flex: 1;
+    border: none;
+    border-top: 1px solid #2A2F3A; /* FIX: border-color shorthand tidak valid untuk hr */
+}
+
+/* Gender row (hanya di signup) */
+.gender-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 0; /* margin sudah ditangani .input-group */
+}
+
+.gender-row label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 400;
+    font-size: 12px;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* FIX: radio button accent color supaya konsisten dengan tema */
+.gender-row input[type="radio"] {
+    accent-color: #D4FF33;
+    width: 14px;
+    height: 14px;
+}

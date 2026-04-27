@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STABLE - Beranda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-area">
+            <img src="../asset/logo.png" alt="Logo" class="logo-img">
+            <span class="logo-text">STABLE</span>
+        </div>
+        <div class="nav-links">
+            <a href="home.html" class="nav-link active">Home</a>
+            <a href="workout.html" class="nav-link">Workout</a>
+            <a href="trainer.html" class="nav-link">Trainer</a>
+            <a href="profile.html" class="nav-link">Profile</a>
+        </div>
+        <div class="nav-actions">
+            <span class="user-greeting" id="userGreeting">Guest</span>
+        </div>
+    </nav>
+
+        <!-- HERO SECTION: Welcome + Today's Activity + Timer -->
+        <div class="hero-section">
+            <!-- Welcome -->
+            <div class="user-welcome">
+                <div class="welcome-text">
+                    <h2 id="welcomeName">Hello, Guest</h2>
+                    <p>Have a productive workout day!</p>
+                </div>
+                <div class="streak-badge"> <span id="streakValue">0</span> day streak</div>
+            </div>
+
+            <!-- Calendar Strip - Deretan Tanggal -->
+            <div class="calendar-strip">
+                <div class="calendar-dates" id="calendarDates">
+                </div>
+            </div>
+
+            <!-- Today's Activity -->
+            <div class="today-activity-card" id="todayActivity">
+                <h3 class="section-title">Today's Activity</h3>
+                <p>Loading...</p>
+            </div>
+
+            <!-- Timer Card -->
+            <div class="timer-card">
+                <div class="timer-label"> WORKOUT TIMER</div>
+                <div class="timer-display-wrapper">
+                    <div id="timerDisplay">00:00</div>
+                </div>
+                <div class="timer-button-wrapper">
+                    <button class="timer-btn-sport" id="setTimerBtn">
+                        <span class="timer-icon"></span>SET TIMER
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    <main class="content">
+        <div class="card">
+            <h3 class="section-title">Tantangan Harian</h3><hr>
+            <div class="challenge-list" id="dailyChallenge"></div><hr>
+        </div>
+
+        <div class="card">
+            <h3 class="section-title">Fokus Otot</h3><hr>
+            <div class="filter-row">
+                <div class="filter-chip active" data-level="Otot_Perut">Perut</div>
+                <div class="filter-chip" data-level="Otot_Lengan">Lengan</div>
+                <div class="filter-chip" data-level="Otot_Dada">Dada</div>
+                <div class="filter-chip" data-level="Otot_Kaki">Kaki</div>
+                <div class="filter-chip" data-level="Otot_Bahu">Bahu & Punggung</div>
+            </div>
+            <div class="workout-list" id="workoutList"></div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="../asset/logo.png" alt="Logo" class="footer-logo-img">
+                    <span class="footer-logo-text">STABLE</span>
+                </div>
+                <p class="footer-tagline">System for Tracking And Behavioral Lifestyle Enhancement</p>
+                <p class="footer-copyright">© 2024 STABLE. All rights reserved.</p>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Features</h4>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="workout.html">Workout Plans</a></li>
+                        <li><a href="trainer.html">Personal Trainer</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Stay consistent, stay strong</p>
+        </div>
+    </footer>
+
+    <script src="home.js"></script>
+</body>
+</html>
